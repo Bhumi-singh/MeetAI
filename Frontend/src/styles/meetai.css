@@ -1,0 +1,85 @@
+:root { font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; color: #18263c; }
+body { margin: 0; }
+.meetai-shell, .meetai-shell * { box-sizing: border-box; }
+.meetai-shell { min-height: 100vh; background: #f6f8fc; text-align: left; line-height: 1.55; color: #18263c; }
+.meetai-shell h1, .meetai-shell h2, .meetai-shell p { margin: 0 0 14px; }
+.meetai-shell h1 { letter-spacing: -.04em; line-height: 1.12; }
+.meetai-shell p { color: #52617a; }
+.meetai-shell a { color: inherit; text-decoration: none; }
+.meetai-shell button, .meetai-shell input { font: inherit; }
+.meetai-brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 800; font-size: 24px; letter-spacing: -.04em; }
+.meetai-mark { display: inline-grid; place-items: center; color: white; background: #4e55dc; border-radius: 10px; width: 37px; height: 37px; font-size: 22px; }
+.meetai-button { display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: 11px 20px; border: 1px solid transparent; border-radius: 9px; background: #4e55dc; color: white !important; font-weight: 650 !important; cursor: pointer; text-decoration: none; white-space: nowrap; }
+.meetai-button:hover { background: #3f46c0; }
+.meetai-button:disabled, .meetai-text-button:disabled { opacity: .6; cursor: not-allowed; }
+.meetai-secondary { background: white; border-color: #dce0ed; color: #444bcc !important; }
+.meetai-secondary:hover { background: #edf0ff; }
+.meetai-text-button { border: 0; background: none; color: #444bcc; cursor: pointer; padding: 0; font-weight: 650 !important; }
+.meetai-shell input { min-width: 0; width: 100%; padding: 12px; border: 1px solid #ccd3e1; border-radius: 9px; background: white; color: #18263c; }
+.meetai-shell :focus-visible { outline: 3px solid #8a91ff; outline-offset: 3px; }
+.meetai-error { color: #a22635 !important; background: #fff1f2; padding: 10px; border-radius: 8px; }
+.meetai-success { color: #16734f !important; }
+.meetai-nav { max-width: 1250px; margin: auto; display: flex; align-items: center; justify-content: space-between; padding: 26px 5%; }
+.meetai-hero { max-width: 1250px; margin: auto; padding: 70px 5%; display: grid; grid-template-columns: 1.05fr 1fr; gap: 50px; align-items: center; }
+.meetai-hero h1 { font-size: clamp(38px,5vw,68px); }
+.meetai-hero h1 span { color: #4e55dc; }
+.meetai-hero p { font-size: 18px; max-width: 480px; margin-bottom: 24px; }
+.meetai-features { margin-top: 28px; display: flex; gap: 10px; flex-wrap: wrap; color: #45516b; font-size: 12px; }
+.meetai-features span { border: 1px solid #dce0ed; padding: 6px 10px; border-radius: 20px; background: white; }
+.meetai-preview { padding: 18px; background: #172039; color: #f0f4ff; border-radius: 18px; box-shadow: 0 20px 45px #17203930; }
+.meetai-preview-head { display: flex; align-items: center; gap: 10px; font-size: 13px; padding-bottom: 15px; }
+.meetai-preview-head .meetai-mark { width: 25px; height: 25px; font-size: 16px; }
+.meetai-preview-label { margin-left: auto; color: #a4b0ce; font-size: 11px; }
+.meetai-preview-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.meetai-tile { background: #2a3a59; min-height: 130px; display: grid; place-items: center; align-content: center; gap: 10px; border-radius: 10px; font-size: 12px; }
+.meetai-tile span { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; background: #616beb; font-size: 25px; }
+.meetai-tile:nth-child(2) span { background: #537d89; }
+.meetai-preview-note { grid-column: 1/-1; background: #26324e; padding: 15px; border-radius: 10px; font-size: 13px; }
+.meetai-preview-note p { font-size: 13px; color: #c9d3e7; margin: 7px 0 12px; }
+.meetai-faux-input { padding: 9px; background: #172039; color: #a4b0ce; border-radius: 6px; }
+.meetai-preview-controls { margin: 15px auto 0; text-align: center; color: #c6d0e7; font-size: 14px; }
+.meetai-preview-controls span { background: #a93b4d; color: white; padding: 5px 10px; border-radius: 15px; }
+.meetai-feature-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 18px; max-width: 1250px; margin: auto; padding: 0 5% 60px; }
+.meetai-feature-grid article, .meetai-white-card { background: white; padding: 24px; border: 1px solid #e2e6ef; border-radius: 15px; }
+.meetai-feature-grid h2, .meetai-white-card h2 { font-size: 19px; }
+.meetai-auth { display: grid; grid-template-columns: .85fr 1fr; }
+.meetai-auth-aside { background: #172039; color: white; display: flex; flex-direction: column; justify-content: space-between; padding: clamp(24px,5vw,70px); }
+.meetai-auth-aside h1 { font-size: clamp(34px,4.3vw,60px); }
+.meetai-auth-aside p { color: #c5d0e5; max-width: 420px; }
+.meetai-auth-main { display: grid; place-items: center; padding: 35px 20px; }
+.meetai-form { max-width: 425px; width: 100%; background: white; border: 1px solid #e2e6ef; border-radius: 18px; padding: clamp(20px,4vw,37px); }
+.meetai-form h1 { font-size: 30px; }
+.meetai-form label { display: grid; gap: 6px; font-size: 14px; font-weight: 600; margin-bottom: 15px; }
+.meetai-form label input { font-weight: 400; }
+.meetai-form > .meetai-button { width: 100%; margin: 18px 0; }
+.meetai-form small { color: #52617a; }
+.meetai-form > p:last-child { font-size: 14px; margin-bottom: 0; }
+.meetai-dashboard { display: grid; grid-template-columns: 245px 1fr; }
+.meetai-sidebar { background: white; border-right: 1px solid #e2e6ef; padding: 28px 18px; display: flex; flex-direction: column; gap: 32px; }
+.meetai-sidebar nav { display: grid; gap: 6px; }
+.meetai-sidebar nav button { background: transparent; text-align: left; color: #52617a; border: 0; border-radius: 8px; padding: 12px; cursor: pointer; font-weight: 600; }
+.meetai-sidebar nav button:hover, .meetai-sidebar nav .meetai-active { background: #edf0ff; color: #444bcc; }
+.meetai-sidebar-bottom { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: auto; font-size: 13px; }
+.meetai-sidebar-bottom small { display: block; color: #52617a; overflow-wrap: anywhere; }
+.meetai-avatar { display: grid; place-items: center; background: #edf0ff; color: #444bcc; width: 36px; height: 36px; border-radius: 50%; font-weight: 700; }
+.meetai-dashboard-main { max-width: 1400px; padding: clamp(24px,4vw,60px); min-width: 0; }
+.meetai-dashboard-main header h1 { font-size: clamp(28px,3vw,43px); }
+.meetai-dashboard-banner { display: flex; align-items: center; justify-content: space-between; gap: 20px; overflow: hidden; background: #172039; color: white; border-radius: 18px; padding: 32px; margin: 25px 0; }
+.meetai-dashboard-banner h2 { font-size: 28px; line-height: 1.2; }
+.meetai-dashboard-banner p { color: #c5d0e5; }
+.meetai-banner-art { display: grid; grid-template-columns: repeat(2,1fr); gap: 9px; flex: 0 0 160px; transform: rotate(-8deg); }
+.meetai-banner-art span { background: #34456a; border-radius: 10px; color: #858cff; display: grid; place-items: center; height: 65px; font-size: 34px; }
+.meetai-dashboard-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.meetai-join-form { display: flex; gap: 8px; }
+@media (max-width: 850px) {
+  .meetai-hero, .meetai-auth, .meetai-dashboard, .meetai-dashboard-cards { grid-template-columns: 1fr; }
+  .meetai-hero { padding-top: 28px; gap: 30px; }
+  .meetai-feature-grid { grid-template-columns: 1fr; }
+  .meetai-auth-aside { gap: 30px; }
+  .meetai-sidebar { gap: 12px; border-right: 0; border-bottom: 1px solid #e2e6ef; padding: 15px 20px; }
+  .meetai-sidebar nav { display: flex; flex-wrap: wrap; }
+  .meetai-sidebar-bottom { margin-top: 0; }
+}
+@media (max-width: 480px) { .meetai-banner-art { display: none; } .meetai-dashboard-banner { padding: 22px; } .meetai-join-form { flex-direction: column; } }
+.meetai-lobby { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 24px; background: #f6f8fc; color: #18263c; text-align: center; }
+.meetai-lobby video { max-width: min(640px, 90vw); width: 100%; aspect-ratio: 16/9; object-fit: contain; border-radius: 15px; background: #172039; }
