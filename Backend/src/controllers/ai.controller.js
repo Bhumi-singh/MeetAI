@@ -1,4 +1,3 @@
-
 import { GoogleGenAI } from "@google/genai";
 import { z } from "zod";
 import { Meeting } from "../models/meeting.model.js";
@@ -344,18 +343,14 @@ ${buildContext(meeting)}
                                     owner: { type: "string" },
                                     deadline: { type: "string" }
                                 },
-                                required: [
-                                    "overview",
-                                    "topicsDiscussed",
-                                    "screenOverview",
-                                    "decisions",
-                                    "actionItems"
-                                ]
+                                required: ["task", "owner", "deadline"]
                             }
                         }
                     },
                     required: [
                         "overview",
+                        "topicsDiscussed",
+                        "screenOverview",
                         "decisions",
                         "actionItems"
                     ]
