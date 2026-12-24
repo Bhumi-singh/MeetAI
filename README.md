@@ -1,4 +1,3 @@
-README
 MeetAI
 
 AI-powered video conferencing, collaboration and meeting intelligence.
