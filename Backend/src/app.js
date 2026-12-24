@@ -1,6 +1,6 @@
-
 import express from "express";
 import { createServer } from "node:http";
+import { fileURLToPath } from "node:url";
 import "./config/env.js";
 import mongoose from "mongoose";
 import meetingRoutes from "./routes/meeting.routes.js";
@@ -23,6 +23,8 @@ app.set("io", io);
 app.set("port", process.env.PORT || 8000);
 
 app.disable("x-powered-by");
+// Behind the host's proxy: rate limit by the visitor's IP, not the proxy's
+app.set("trust proxy", 1);
 
 app.use(securityHeaders);
 app.use(corsMiddleware);
@@ -38,12 +40,23 @@ app.use(parseCookies);
 
 app.use("/api/v1/users", userRoutes);
 
-app.get("/home", (req, res) => {
+app.get("/health", (req, res) => {
     return res.json({ hello: "World" });
 });
 
-app.use(errorHandler);
 app.use("/api/v1/meetings", meetingRoutes);
+
+// Serve the built React app from the same origin as the API
+const frontendDist = fileURLToPath(
+    new URL("../../Frontend/dist", import.meta.url)
+);
+app.use(express.static(frontendDist));
+app.use((req, res, next) => {
+    if (req.method !== "GET" || req.path.startsWith("/api")) return next();
+    res.sendFile("index.html", { root: frontendDist });
+});
+
+app.use(errorHandler);
 
 const start = async () => {
     try {

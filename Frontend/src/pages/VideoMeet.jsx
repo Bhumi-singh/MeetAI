@@ -329,6 +329,7 @@ export default function VideoMeetComponent() {
     let connectToSocketServer = () => {
         if (socketRef.current?.connected) return;
         socketRef.current = io.connect(server_url, {
+            transports: ["websocket"],
             auth: async (callback) => {
                 try {
                     await api.get("/me");
