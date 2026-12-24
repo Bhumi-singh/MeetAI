@@ -1,236 +1,190 @@
-MeetAI
+# MeetAI
 
-AI-powered video conferencing, collaboration and meeting intelligence.
+AI-powered video meetings with transcription, a meeting assistant and automatic minutes.
 
 ![MeetAI CI](https://github.com/Bhumi-singh/MeetAI/actions/workflows/ci.yml/badge.svg)
 ![React](https://img.shields.io/badge/React-18-61DAFB?logo=react&logoColor=black)
 ![Node.js](https://img.shields.io/badge/Node.js-22-339933?logo=nodedotjs&logoColor=white)
 ![MongoDB](https://img.shields.io/badge/MongoDB-Atlas-47A248?logo=mongodb&logoColor=white)
 ![WebRTC](https://img.shields.io/badge/WebRTC-Real--time-263238?logo=webrtc)
-![Docker](https://img.shields.io/badge/Docker-Compose-2496ED?logo=docker&logoColor=white)
 
-MeetAI brings real-time meetings and AI-assisted documentation into a single full-stack workspace. Participants can communicate through video, audio, chat and screen sharing. With explicit consent, Gemini can transcribe microphone audio, answer questions about meeting records and analyze a snapshot of a shared screen. Hosts can generate meeting minutes containing discussion topics, visual insights, decisions, action items and deadlines.
+**Live demo:** https://meetai-uqh5.onrender.com
 
-MeetAI is an independent extension of my earlier Zoom-clone project. The original repository is preserved separately. MeetAI uses direct meeting-context prompting, not RAG, embeddings or vector databases.
+> The demo runs on a free instance, so the first load after a period of inactivity can take about a minute. AI features depend on Gemini API quota and availability.
 
-Features
+## Features
 
-Area	Capabilities
-Authentication	Registration, login, logout, password hashing, short-lived JWT access tokens, refresh-token rotation, session tracking and role-based authorization
-Meetings	Create and join meetings, authenticated signaling, peer-to-peer video/audio, screen sharing and real-time chat
-Transcription	Consent-based, near-real-time microphone transcription with Gemini using short microphone audio clips
-AI assistant	Questions grounded in the meeting transcript, chat and saved visual insights
-Screen intelligence	On-demand analysis of a shared-screen JPEG frame using Gemini's multimodal API
-Meeting minutes	Host-controlled summary generation, discussion topics, shared-screen overview, key decisions, owners and deadlines
-History and exports	Access to previous meetings and downloadable PDF minutes
-DevOps	Separate frontend and backend Docker images, Docker Compose and GitHub Actions CI
-Interface	Responsive React dashboard, authentication pages, meeting workspace and AI panels
+- **Secure accounts:** hashed passwords, short-lived access tokens, refresh-token rotation and session tracking
+- **Video meetings:** peer-to-peer video and audio, screen sharing and real-time chat
+- **Transcription:** opt-in microphone transcription in roughly 30-second clips
+- **AI assistant:** ask questions about the meeting transcript, chat and saved screen insights
+- **Screen analysis:** on-demand analysis of a shared-screen snapshot, with consent
+- **Meeting minutes:** host-generated summary with topics, decisions, action items and deadlines
+- **History:** revisit past meetings and download minutes as PDF
 
-Technology stack
+## Tech stack
 
-- Frontend: React, Vite, React Router, Material UI, Axios, jsPDF
-- Backend: Node.js, Express, Socket.IO, Zod, bcrypt, jsonwebtoken
-- Real-time communication: WebRTC, Socket.IO, MediaDevices, MediaRecorder and Web Audio APIs
-- Database: MongoDB Atlas and Mongoose
-- Generative AI: Google Gemini via the @google/genai SDK and Interactions API
-- DevOps: Docker, Docker Compose, Nginx, GitHub Actions
-- Testing: Node.js built-in test runner
+| Layer | Technologies |
+|---|---|
+| Frontend | React, Vite, React Router, Material UI, Axios, jsPDF |
+| Backend | Node.js, Express, Socket.IO, Zod, JWT, bcrypt |
+| Real-time | WebRTC, MediaRecorder, Web Audio API |
+| Database | MongoDB Atlas, Mongoose |
+| AI | Google Gemini (`@google/genai`) |
+| DevOps | Render, Docker, Docker Compose, GitHub Actions |
 
-Architecture
+## Architecture
 
+```mermaid
 flowchart LR
-    Browser["React + Vite client"]
-    API["Node.js / Express API"]
-    Signal["Socket.IO signaling"]
-    Peers["Other meeting participants"]
+    Browser["React client"]
+    API["Express API + Socket.IO"]
+    Peer["Other participants"]
     DB[("MongoDB Atlas")]
-    Gemini["Google Gemini API"]
-    PDF["PDF meeting minutes"]
+    Gemini["Gemini API"]
 
-    Browser <-->|"REST / authentication"| API
-    Browser <-->|"Signaling + chat"| Signal
-    Browser <-->|"WebRTC media"| Peers
-    Signal <--> Peers
-    Signal --> DB
+    Browser <-->|"REST, signaling, chat"| API
+    Browser <-->|"WebRTC media"| Peer
     API <--> DB
-    Browser -->|"Consented audio / screen frame"| API
-    API <-->|"Meeting context + multimodal input"| Gemini
-    Browser -->|"Stored summary"| PDF
+    API <-->|"Audio, screen frames, meeting context"| Gemini
+```
 
-Media is exchanged between participants using WebRTC. The backend manages authentication, meeting records, signaling, AI requests and persistence. Gemini credentials remain on the backend.
+In production, a single service serves both the built React app and the API. Gemini credentials stay on the backend.
 
-AI workflow
+## Getting started
 
-1. Participants explicitly opt in to microphone transcription. The client records approximately 30-second clips and converts them into 16 kHz mono PCM WAV before sending them to the backend.
-2. Gemini transcribes the audio, and the resulting text is stored as part of the meeting record.
-3. During an active screen share, the user may request analysis of a single frame. The client checks the display stream, obtains permission and compresses the frame to JPEG.
-4. If the user separately agrees to save the visual analysis, the textual response is stored as a screen insight. Raw screenshots are not stored in the application database.
-5. The AI assistant and host summary generator use meeting transcripts, chat and saved screen insights as context.
-6. The frontend renders the generated minutes into a downloadable PDF.
-
-Project structure
-
-MeetAI/
-├── Backend/
-│   ├── src/
-│   │   ├── config/
-│   │   ├── controllers/
-│   │   ├── middleware/
-│   │   ├── models/
-│   │   ├── routes/
-│   │   ├── utils/
-│   │   ├── validators/
-│   │   └── app.js
-│   ├── tests/
-│   ├── .env.example
-│   ├── .dockerignore
-│   ├── Dockerfile
-│   └── package.json
-├── Frontend/
-│   ├── src/
-│   │   ├── components/
-│   │   ├── context/
-│   │   ├── pages/
-│   │   ├── services/
-│   │   ├── styles/
-│   │   └── utils/
-│   ├── .env.example
-│   ├── .dockerignore
-│   ├── Dockerfile
-│   ├── nginx.conf
-│   └── package.json
-├── .github/
-│   └── workflows/
-│       └── ci.yml
-├── docker-compose.yml
-└── README.md
-
-Getting started
-
-Prerequisites
+### Prerequisites
 
 - Node.js 22 and npm
-- A MongoDB Atlas database and database user
-- A Gemini API key with an available multimodal model and sufficient quota
-- A browser supporting WebRTC, microphone access and screen sharing
-- Docker Desktop and Docker Compose (optional for the containerized setup)
+- A MongoDB Atlas database
+- A Gemini API key
 
-1. Clone the repository
+### 1. Clone
 
+```bash
 git clone https://github.com/Bhumi-singh/MeetAI.git
 cd MeetAI
+```
 
-2. Configure environment variables
+### 2. Configure
 
-On Windows PowerShell, copy the example files if you do not already have local environment files:
+Copy `Backend/.env.example` to `Backend/.env`, and `Frontend/.env.example` to `Frontend/.env`.
 
-if (!(Test-Path Backend/.env)) {
-    Copy-Item Backend/.env.example Backend/.env
-}
-if (!(Test-Path Frontend/.env)) {
-    Copy-Item Frontend/.env.example Frontend/.env
-}
+| Backend variable | Value |
+|---|---|
+| `PORT` | `8000` |
+| `NODE_ENV` | `development` |
+| `CLIENT_URL` | `http://localhost:3000` |
+| `MONGO_URL` | MongoDB connection string |
+| `MONGO_DB_NAME` | Database name |
+| `JWT_ACCESS_SECRET` | Random string, 64+ characters |
+| `JWT_REFRESH_SECRET` | A different random string, 64+ characters |
+| `JWT_ACCESS_EXPIRES_IN` | `15m` |
+| `JWT_REFRESH_EXPIRES_IN` | `7d` |
+| `BCRYPT_SALT_ROUNDS` | `12` |
+| `GEMINI_API_KEY` | Your Gemini API key |
+| `GEMINI_MODEL` | `gemini-3.6-flash` |
 
-Use the repository's environment examples as the source of truth for additional settings. Configure the backend with your own values, including:
+Frontend: `VITE_API_URL=http://localhost:8000`
 
-Variable	Purpose
-PORT	Backend HTTP port (local default: 8000)
-MONGO_URL	MongoDB connection URI
-MONGO_DB_NAME	Dedicated MeetAI database name
-JWT_ACCESS_SECRET	Separate strong random secret for access tokens
-JWT_REFRESH_SECRET	Separate strong random secret for refresh tokens
-GEMINI_API_KEY	Backend-only Gemini API key
-GEMINI_MODEL	An enabled, compatible Gemini multimodal model
-NODE_ENV	Runtime environment
+Generate each JWT secret with:
 
-Configure the frontend:
+```bash
+node -e "console.log(require('crypto').randomBytes(48).toString('hex'))"
+```
 
-VITE_API_URL=http://localhost:8000
-
-Do not commit real environment files, place Gemini credentials in frontend variables or reuse test secrets in production. Confirm that the configured CORS origin matches the frontend URL, and permit database connectivity from the intended deployment environment.
-
-3. Run locally
-
-From the repository root, open two terminals.
+### 3. Run
 
 Backend:
 
+```bash
 cd Backend
 npm ci
 npm run dev
+```
 
-Frontend:
+Frontend, in a second terminal:
 
+```bash
 cd Frontend
 npm ci
 npm run dev
+```
 
-- Frontend: http://localhost:3000
-- Backend: http://localhost:8000
-- Backend connectivity check: http://localhost:8000/home
+Open http://localhost:3000. The backend health check is at http://localhost:8000/health.
 
-4. Run with Docker
+### Run with Docker (local development)
 
-Stop local development servers if ports 3000 or 8000 are occupied. Ensure Docker Desktop is running and environment files are configured.
-
+```bash
 docker compose up --build -d
-docker compose ps
-docker compose logs backend --tail=30
-
-Open http://localhost:3000.
-
-Stop only MeetAI's Compose services:
-
 docker compose down
+```
 
-The frontend uses a multi-stage Node/Nginx image, while the backend runs in a separate Node.js container and connects to MongoDB Atlas. The Compose configuration is intended for local development.
+## Deploy on Render
 
-Testing and CI
+Create a **Web Service** with the **Node** runtime and leave the root directory empty.
 
-Run the existing JWT unit tests:
+**Build command**
 
+```bash
+npm ci --prefix Frontend --include=dev && npm run build --prefix Frontend && npm ci --prefix Backend
+```
+
+**Start command**
+
+```bash
+npm start --prefix Backend
+```
+
+Add the backend variables above (Render sets `PORT` itself), with these differences:
+
+| Variable | Value |
+|---|---|
+| `NODE_ENV` | `production` |
+| `NODE_VERSION` | `22` |
+| `CLIENT_URL` | Your Render URL, without a trailing slash |
+| `VITE_API_URL` | The same Render URL |
+
+Allow the service to reach your database under **Network Access** in MongoDB Atlas.
+
+## Using MeetAI
+
+1. Register, log in and create a meeting.
+2. Share the meeting code with participants.
+3. Turn on your microphone and click **Start Transcription**. Screen sharing pauses transcription.
+4. Open **AI Assistant** to ask questions or analyze a shared screen.
+5. As host, click **End & Summarize**. The summary appears in **History**.
+
+## Testing
+
+```bash
 npm --prefix Backend test
-
-The unit suite covers token generation, verification, expiry, tampering, token substitution, unique refresh tokens and token hashing.
-
-Build the frontend:
-
 npm --prefix Frontend run build
+```
 
-The GitHub Actions workflow runs backend unit tests with temporary test secrets, builds the frontend and validates both Docker image builds. It does not need the production Gemini API key or MongoDB credentials for the existing JWT unit tests.
+The backend tests cover JWT handling and need JWT secrets in `Backend/.env`. GitHub Actions runs them, builds the frontend and builds both Docker images.
 
-Review the current workflow results in the Actions tab.
+## Security and privacy
 
-Security and privacy
+- Audio and screen snapshots are sent to Gemini only after consent.
+- Raw screenshots are not stored in the database.
+- Meeting APIs check membership, and only the host can generate summaries.
+- Helmet headers, origin checks, input validation and rate limiting protect the API.
 
-- Passwords are hashed rather than stored in plaintext.
-- Separate access and refresh tokens, expiring sessions and refresh-token rotation support authentication.
-- Meeting endpoints check authenticated membership; summary generation is host-restricted.
-- Helmet security headers, configured CORS, input validation and rate limiting help protect the API.
-- Transcription and visual analysis require explicit consent; visual analysis is saved only when separately authorized.
-- Shared-screen analysis is on demand, not continuous surveillance. The server cannot independently prove the source of an uploaded frame.
-- Sensitive configuration is excluded from tracked files and Docker build contexts.
+## Known limitations
 
-Project status and limitations
+- WebRTC uses STUN only, so calls may fail on restrictive networks without a TURN server.
+- Transcription is near real-time, not live, and depends on Gemini quota.
+- AI summaries can miss or misstate details, so review them before relying on them.
+- This is a portfolio project and is not production-certified.
 
-- The frontend production build has succeeded, and the Docker backend has connected to MongoDB Atlas.
-- Gemini transcription, meeting Q&A, multimodal screen analysis and PDF export have been implemented. The updated combined screen-aware PDF requires a final end-to-end test when the Gemini API quota resets.
-- Gemini quota and model availability affect AI requests. The application does not guarantee uninterrupted transcription: recording is chunked and pauses during processing. Transcription is currently disabled while screen sharing is active.
-- Meeting summaries are AI-generated and are not guaranteed to capture every detail. Transcript and chat context is bounded, and saved screen insights are capped per meeting.
-- The current peer-to-peer WebRTC configuration uses STUN; production-quality connectivity across restrictive networks needs TURN support and additional multi-participant testing.
-- Cloud deployment, full integration testing and production security hardening are planned. This is a development-stage portfolio project, not a production-certified conferencing service.
+## Roadmap
 
-Roadmap
+- [ ] Add TURN server support
+- [ ] Improve AI quota and error handling
+- [ ] Expand integration and authorization tests
+- [ ] Reduce frontend bundle size
 
-- [ ] Verify GitHub Actions on the new repository
-- [ ] Complete the screen-aware PDF end-to-end test
-- [ ] Deploy with HTTPS and production authentication configuration
-- [ ] Add TURN support and improve multi-participant WebRTC reliability
-- [ ] Expand automated integration and authorization tests
-- [ ] Optimize frontend bundle sizes and handle AI quota limits gracefully
+## Author
 
-Author
-
-Bhumi Singh — GitHub
-
-Built as a full-stack engineering portfolio project exploring secure authentication, real-time communication, multimodal generative AI and containerized application development.
+[Bhumi Singh](https://github.com/Bhumi-singh)
